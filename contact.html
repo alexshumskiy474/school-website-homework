@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>School №132</title>
+
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav>
+  <div class="nav-bar">
+    <a href="contact.html" class="nav-item text-style">Контакти</a>
+    <a href="about.html" class="nav-item text-style">Про школу</a>
+    <a href="index.html" class="nav-item text-style">Головна сторінка</a>
+  </div>
+</nav>
+
+  <br>
+
+  <h1 class="header center" id="title">Контактна інформація</h1>
+
+  <br>
+  <div class="float-left">
+  <h3>Адреса:</h3>
+  <p class="text-style">м. Київ, проспект Академіка Глушкова, 28</p>
+  <h3>Карта:</h3>
+    <img alt="school_132_map.img" src="schol132_map.png" width="500">
+  </div>
+  <form id="message_form" class="float-left">
+    <h3>Залиште повідомлення</h3>
+    <label for="name_field">Ім’я:</label><br>
+    <input id="name_field" type="text" class="form-control" placeholder="Введіть ім'я" required><br><br>
+
+    <label for="email_field">Електронна адреса:</label><br>
+    <input id="email_field" type="email" class="form-control" placeholder="Введіть електронну адресу" required><br><br>
+
+    <label for="message_field">Повідомлення:</label><br>
+    <textarea id="message_field" class="form-control" placeholder="Введіть повідомлення" rows="5" cols="30" required></textarea><br><br>
+    <button class="btn-primary" type="submit">Надіслати</button>
+  </form>
+
+  <p id="message"></p>
+
+<script>
+  const form = document.getElementById("message_form");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault(); // блокуємо перезавантаження сторінки
+
+    const userName = document.getElementById("name_field").value.trim();
+    const email = document.getElementById("email_field").value.trim();
+
+    if (userName.length < 3) {
+      message.textContent = "Імʼя повинно містити мінімум 3 символи.";
+      message.style.color = "red";
+      return;
+    }
+
+    if (!email.includes("@")) {
+      message.textContent = "Електронна адреса неправильна.";
+      message.style.color = "red";
+      return;
+    }
+
+    message.textContent = "✅ Повідомлення надіслано";
+    message.style.color = "green";
+  });
+</script>
+</body>
+</html>
